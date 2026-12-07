@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Web – محرر أندرويد في المتصفح</title>
+<style>
+:root{--bg:#1e1f22;--pn:#2b2d30;--bd:#393b40;--tx:#bcbec4;--mu:#7a7e85;--ac:#3ddc84;--sel:#2e436e;--k:#cf8e6d;--s:#6aab73;--c:#7a7e85;--n:#2aacb8;--t:#e8bf6a;--a:#c77dbb;--b:#9aa0a6;--er:#f75464;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="dark"]){}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--pn:#f2f3f5;--bd:#d8dae0;--tx:#1f2328;--mu:#6e7781;--sel:#cfe3ff;--k:#0033b3;--s:#067d17;--c:#8c8c8c;--n:#1750eb;--t:#00627a;--a:#871094;--b:#555;--er:#c62828}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.logo{color:var(--ac);font-weight:700}.pj{color:var(--mu)}.sp{flex:1}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:6px;padding:5px 12px;cursor:pointer}
+button:hover{background:var(--bd)}button:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button.go{background:var(--ac);color:#06260f;border-color:var(--ac);font-weight:700}
+main{flex:1;min-height:0;display:grid;grid-template-columns:190px 1fr 340px;grid-template-rows:1fr 150px;grid-template-areas:"tree ed pv" "tree con pv"}
+#tree{grid-area:tree;background:var(--pn);border-right:1px solid var(--bd);padding:8px 0;overflow:auto;font-size:13px}
+#tree .pt{padding:2px 12px;font-weight:600}#tree .fd{padding:4px 12px 2px 22px;color:var(--mu)}
+#tree .fl{padding:3px 12px 3px 38px;cursor:pointer}#tree .fl:hover{background:var(--bd)}#tree .fl.on{background:var(--sel)}
+#nw{margin:10px 12px;font-size:12px}
+#ed{grid-area:ed;display:flex;flex-direction:column;min-width:0;min-height:0}
+#tabs{display:flex;background:var(--pn);border-bottom:1px solid var(--bd);overflow-x:auto}
+.tb{padding:7px 14px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:var(--mu)}
+.tb.on{color:var(--tx);border-bottom-color:var(--ac);background:var(--bg)}
+.code{flex:1;display:flex;min-height:0;font:13px/20px Consolas,Menlo,"DejaVu Sans Mono",monospace}
+#gut{width:46px;overflow:hidden;background:var(--pn);color:var(--mu);text-align:right;border-right:1px solid var(--bd)}
+#gn{margin:0;padding:8px 8px 8px 0;font:inherit}
+.vp{flex:1;position:relative;overflow:hidden;min-width:0}
+#hl,#ta{position:absolute;left:0;top:0;margin:0;padding:8px;font:inherit;letter-spacing:0;tab-size:4;white-space:pre;border:0}
+#hl{pointer-events:none;color:var(--tx)}
+#ta{width:100%;height:100%;resize:none;overflow:auto;background:transparent;color:transparent;caret-color:var(--tx);outline:0}
+#ta::selection{background:var(--sel);color:transparent}
+.k{color:var(--k)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}.t{color:var(--t)}.a{color:var(--a)}.b{color:var(--b)}
+#ac{position:absolute;z-index:5;margin:0;padding:3px;list-style:none;min-width:230px;background:var(--pn);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:12px/1.6 Consolas,Menlo,monospace}
+#ac li{display:flex;justify-content:space-between;gap:16px;padding:1px 8px;border-radius:4px;cursor:pointer}
+#ac li.on{background:var(--sel)}#ac i{color:var(--mu);font-style:normal}
+#st{display:flex;gap:16px;padding:3px 12px;font-size:12px;background:var(--pn);border-top:1px solid var(--bd);color:var(--mu)}
+#st .wr{flex:1;color:var(--er)}#st .ok{flex:1;color:var(--ac)}
+#pv{grid-area:pv;background:var(--pn);border-left:1px solid var(--bd);display:grid;place-items:center;overflow:auto;padding:12px}
+.phone{width:300px;height:600px;border:9px solid #000;border-radius:32px;overflow:hidden;background:#fff;color:#222}
+.screen{position:relative;height:100%;display:flex;flex-direction:column}
+.sb{background:#4a148c;color:#fff;font-size:11px;padding:3px 12px}
+.ab{background:#6200ee;color:#fff;font:500 18px Roboto,sans-serif;padding:13px 16px}
+.ct{flex:1;min-height:0;position:relative}.screen iframe{flex:1;border:0;width:100%}
+.ts{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:#323232;color:#fff;padding:8px 18px;border-radius:20px;font-size:13px}
+.w{display:flex;box-sizing:border-box;font:14px Roboto,Arial,sans-serif;color:#222}
+.w.Button,.w.ImageButton{background:#6200ee;color:#fff;border:0;border-radius:4px;padding:9px 16px;justify-content:center;align-items:center;font-weight:500;text-transform:uppercase;cursor:pointer}
+.w.EditText{border:0;border-bottom:2px solid #6200ee;padding:8px 4px;background:transparent}
+.w.ImageView{background:#ddd;min-width:48px;min-height:48px;align-items:center;justify-content:center}
+.w.CheckBox,.w.Switch,.w.RadioButton{align-items:center;gap:8px}
+#con{grid-area:con;border-top:1px solid var(--bd);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.ch{padding:3px 12px;background:var(--pn);font-size:12px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.ch button{padding:0 8px;font-size:11px}
+select{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:5px}
+.w.ProgressBar{min-width:120px;height:6px;background:#e0d4f7;border-radius:3px;position:relative;overflow:hidden}
+.w.ProgressBar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,50%);background:#6200ee}
+#lg{flex:1;overflow:auto;padding:6px 12px;font:12px/1.6 Consolas,Menlo,monospace}
+#lg .e{color:var(--er)}#lg .i{color:var(--mu)}
+@media (max-width:900px){
+body{height:auto;min-height:100%}
+main{grid-template-columns:1fr;grid-template-rows:60vh 660px 160px;grid-template-areas:"ed" "pv" "con"}
+#tree{display:none}#pv{border-left:0}}
+#wm{position:fixed;right:10px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:1;font:11px system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--mu);opacity:.5;pointer-events:none;user-select:none;-webkit-user-select:none}
+</style>
+</head>
+<body>
+<div id="wm" dir="rtl">المبرمج: محمد الأشرم</div>
+<header>
+<b class="logo">▲ Studio Web</b><span class="pj">MyApplication</span><span class="sp"></span>
+<select id="dev" title="حجم الجهاز"><option value="300x600">هاتف 300×600</option><option value="360x640">هاتف كبير</option><option value="260x520">هاتف صغير</option><option value="480x680">تابلت</option></select><button id="rot" title="تدوير الشاشة">⟳</button>
+<input type="file" id="fi" hidden multiple accept=".java,.kt,.xml,.html,.css,.js"><button id="imp">استيراد</button><button id="dl" title="Ctrl+S">تنزيل الملف</button>
+<button id="fmt" title="تنسيق المسافات">تنسيق</button>
+<button id="rst" title="العودة للأمثلة الأصلية">إعادة الأمثلة</button>
+<button id="run" class="go" title="Ctrl + Enter">▶ تشغيل</button>
+</header>
+<main>
+<aside id="tree"></aside>
+<section id="ed">
+<div id="tabs"></div>
+<div class="code">
+<div id="gut"><pre id="gn"></pre></div>
+<div class="vp"><pre id="hl"></pre><textarea id="ta" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="محرر الكود"></textarea><ul id="ac" hidden></ul></div>
+</div>
+<div id="st"></div>
+</section>
+<section id="pv"><div class="phone"><div class="screen" id="sc"></div></div></section>
+<section id="con"><div class="ch"><span>Logcat — Ctrl+Space اقتراحات · Ctrl+Enter تشغيل · Ctrl+/ تعليق · Ctrl+D تكرار سطر · Ctrl+S تنزيل</span><button id="clr">مسح</button></div><div id="lg"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ta=$('#ta'),hl=$('#hl'),gn=$('#gn'),ac=$('#ac'),lg=$('#lg'),sc=$('#sc'),vp=$('.vp');
+const SEED={
+'MainActivity.java':{l:'java',t:`package com.example.myapp;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    private int count = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        TextView txtCount = findViewById(R.id.txtCount);
+        Button btnAdd = findViewById(R.id.btnAdd);
+        Button btnReset = findViewById(R.id.btnReset);
+
+        System.out.println("App started");
+
+        btnAdd.setOnClickListener(v -> {
+            count++;
+            txtCount.setText("" + count);
+            Log.d("Counter", "count = " + count);
+        });
+
+        btnReset.setOnClickListener(v -> {
+            count = 0;
+            txtCount.setText("0");
+            Toast.makeText(this, "Counter reset", Toast.LENGTH_SHORT).show();
+        });
+    }
+}
+`},
+'activity_main.xml':{l:'xml',t:`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F5F5F5">
+
+    <TextView
+        android:id="@+id/txtCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="64sp"
+        android:textColor="@color/green_dark" />
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/btn_add" />
+
+    <Button
+        android:id="@+id/btnReset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@color/danger"
+        android:text="@string/btn_reset" />
+</LinearLayout>
+`},
+'colors.xml':{l:'xml',t:`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green_dark">#1B5E20</color>
+    <color name="danger">#B00020</color>
+    <dimen name="margin_m">16dp</dimen>
+</resources>
+`},
+'strings.xml':{l:'xml',t:`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyApplication</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_reset">Reset</string>
+</resources>
+`},
+'styles.xml':{l:'xml',t:`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BigText">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
+`},
+'index.html':{l:'html',t:`<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;text-align:center;padding-top:60px">
+  <h2 id="msg">Hello Web</h2>
+  <button id="b">Click me</button>
+  <script>
+    let n = 0;
+    document.getElementById("b").addEventListener("click", function () {
+      n++;
+      document.getElementById("msg").textContent = "Clicks: " + n;
+    });
+  <\/script>
+</body>
+</html>
+`}};
+const LN={java:'Java',xml:'XML',html:'HTML',css:'CSS',js:'JavaScript',kt:'Kotlin'},FD={java:'java/com.example.myapp',xml:'res/layout',html:'assets',css:'assets',js:'assets',kt:'java/com.example.myapp'},IC={java:'☕',xml:'📄',html:'🌐',css:'🎨',js:'📜',kt:'🅺'};
+let files,cur='MainActivity.java',views={};
+try{files=JSON.parse(localStorage.getItem('sw1'))}catch(e){}
+if(!files||!files[cur])files=structuredClone(SEED);['colors.xml','strings.xml','styles.xml'].forEach(n=>{if(!files[n])files[n]=structuredClone(SEED[n])});
+const save=()=>{try{localStorage.setItem('sw1',JSON.stringify(files))}catch(e){}};
+
+/* ---------- Syntax highlighting ---------- */
+const JK='public|private|protected|class|extends|implements|import|package|void|int|double|float|long|boolean|String|new|return|if|else|for|while|this|super|static|final|null|true|false|try|catch|switch|case|break|interface|const|let|var|function|async|await|document|window|fun|val|override|when|object|lateinit';
+const J=[new RegExp(/(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(@\w+)/.source+'|\\b('+JK+')\\b|'+/\b(\d+\.?\d*[fFL]?)\b|\b([A-Z]\w*)\b/.source,'g'),'csaknt'];
+const X=[/(<!--[\s\S]*?-->)|("[^"]*")|(<\/?[\w:.-]+)|([\w:.-]+(?==))|(\/?>)/g,'cstab'];
+const C=[/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|(#[0-9a-fA-F]{3,8}\b|\b\d+\.?\d*(?:px|%|em|rem|vh|vw|s)?\b)|([\w-]+)(?=\s*:)|([.#][\w-]+)(?=[^}]*\{)/g,'csnat'];
+function hlt(t,l){const r={java:J,kt:J,js:J,xml:X,html:X,css:C}[l];if(!r)return esc(t)+'\n';const re=r[0];re.lastIndex=0;let o='',i=0,m;
+while((m=re.exec(t))){o+=esc(t.slice(i,m.index));const g=m.slice(1).findIndex(x=>x!==undefined);o+='<span class="'+r[1][g]+'">'+esc(m[0])+'</span>';i=re.lastIndex}
+return o+esc(t.slice(i))+'\n'}
+
+/* ---------- Autocomplete data ---------- */
+const AT=(n,x)=>['<'+n,'<'+n+'\n    android:id="@+id/|"\n    android:layout_width="'+(x||'wrap_content')+'"\n    android:layout_height="wrap_content"\n    android:text="" />','view'];
+const AC={
+java:[['Toast.makeText','Toast.makeText(this, "|", Toast.LENGTH_SHORT).show();','toast'],['findViewById','findViewById(R.id.|)','View'],['setContentView','setContentView(R.layout.activity_main);','Activity'],['setOnClickListener','setOnClickListener(v -> {\n    |\n});','click'],['setText','setText("|")','TextView'],['getText','getText().toString()','EditText'],['System.out.println','System.out.println(|);','log'],['Log.d','Log.d("TAG", "|");','log'],['onCreate','@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    |\n}','Activity'],['setBackgroundColor','setBackgroundColor(Color.parseColor("#|"))','View'],['setTextColor','setTextColor(Color.parseColor("#|"))','TextView'],['Color.parseColor','Color.parseColor("#|")','Color'],['Intent','Intent intent = new Intent(this, |.class);\nstartActivity(intent);','nav'],['private int','private int | = 0;','field'],['public class','public class | extends AppCompatActivity {\n}','class'],['for','for (int i = 0; i < |; i++) {\n    \n}','loop'],['if','if (|) {\n    \n}','cond'],['Button','Button ','widget'],['TextView','TextView ','widget'],['EditText','EditText ','widget'],['String','String ','type'],['R.id.','R.id.|','res'],['R.layout.','R.layout.|','res']],
+xml:[AT('TextView'),AT('Button'),AT('EditText'),AT('CheckBox'),AT('ImageView'),['<LinearLayout','<LinearLayout\n    android:layout_width="match_parent"\n    android:layout_height="wrap_content"\n    android:orientation="vertical">\n    |\n</LinearLayout>','layout'],['android:layout_width','android:layout_width="match_parent"','attr'],['android:layout_height','android:layout_height="wrap_content"','attr'],['android:text','android:text="|"','attr'],['android:id','android:id="@+id/|"','attr'],['android:textSize','android:textSize="18sp"','attr'],['android:textColor','android:textColor="#|"','attr'],['android:background','android:background="#|"','attr'],['android:padding','android:padding="16dp"','attr'],['android:layout_margin','android:layout_margin="8dp"','attr'],['android:layout_marginTop','android:layout_marginTop="8dp"','attr'],['android:orientation','android:orientation="vertical"','attr'],['android:gravity','android:gravity="center"','attr'],['android:layout_weight','android:layout_weight="1"','attr'],['android:hint','android:hint="|"','attr'],['android:textStyle','android:textStyle="bold"','attr']],
+html:[['<div','<div class="|"></div>','tag'],['<button','<button id="|">Click</button>','tag'],['<input','<input type="text" id="|">','tag'],['<h1','<h1>|</h1>','tag'],['<p','<p>|</p>','tag'],['<script','<script>\n    |\n<\/script>','tag'],['<style','<style>\n    |\n</style>','tag'],['document.getElementById','document.getElementById("|")','js'],['addEventListener','addEventListener("click", function () {\n    |\n});','js'],['console.log','console.log(|);','js']],
+css:[['display','display: flex;','prop'],['background','background: #|;','prop'],['color','color: #|;','prop'],['padding','padding: 16px;','prop'],['margin','margin: 0 auto;','prop'],['border-radius','border-radius: 8px;','prop'],['font-size','font-size: 16px;','prop'],['justify-content','justify-content: center;','prop'],['align-items','align-items: center;','prop'],['width','width: |px;','prop'],['height','height: |px;','prop']]};
+AC.js=AC.html.slice(7).concat([['function','function |() {\n    \n}','js'],['const','const | = ;','js'],['for','for (let i = 0; i < |; i++) {\n    \n}','js']]);
+
+AC.java.push(['setVisibility','setVisibility(View.GONE)','View'],['setEnabled','setEnabled(false)','View'],['Integer.parseInt','Integer.parseInt(|)','util'],['while','while (|) {\n    \n}','loop'],['else','else {\n    |\n}','cond']);
+AC.xml.push(AT('ProgressBar'),AT('Switch'),['android:onClick','android:onClick="|"','attr'],['android:visibility','android:visibility="gone"','attr'],['android:progress','android:progress="50"','attr']);
+AC.kt=AC.java.concat([['fun','fun |() {\n    \n}','kotlin'],['val','val | = ','kotlin'],['when','when (|) {\n    else -> {}\n}','kotlin'],['findViewById<','findViewById<Button>(R.id.|)','kotlin'],['override fun onCreate','override fun onCreate(savedInstanceState: Bundle?) {\n    super.onCreate(savedInstanceState)\n    setContentView(R.layout.activity_main)\n    |\n}','kotlin']]);
+/* ---------- Editor core ---------- */
+const cx=document.createElement('canvas').getContext('2d');cx.font='13px Consolas,Menlo,"DejaVu Sans Mono",monospace';const cw=cx.measureText('M').width||7.8;
+function ins(s){ta.focus();if(!document.execCommand('insertText',false,s)){ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');onInput()}}
+function paint(){const f=files[cur],t=ta.value;hl.innerHTML=hlt(t,f.l);gn.textContent=Array.from({length:t.split('\n').length},(_,i)=>i+1).join('\n');status()}
+function status(){const f=files[cur],t=ta.value,p=ta.selectionStart,b=t.slice(0,p),r=b.split('\n').length,c=b.length-b.lastIndexOf('\n'),s=t.replace(/("(?:\\.|[^"\\\n])*")|\/\/.*|\/\*[\s\S]*?\*\//g,'');let m='';
+if(f.l==='xml'){const d=new DOMParser().parseFromString(t,'application/xml').querySelector('parsererror');if(d)m='⚠ XML غير صالح: '+d.textContent.split('\n')[0].slice(0,70);else{loadRes();const bad=[...t.matchAll(/@(color|string|dimen|style)\/(\w+)/g)].find(x=>RES[x[1]][x[2]]===undefined);if(bad)m='⚠ المورد '+bad[0]+' غير معرّف — Alt+Enter لإنشائه'}}
+else if(f.l!=='html')for(const [a,z] of ['{}','()','[]']){const x=s.split(a).length-s.split(z).length;if(x)m='⚠ الأقواس '+a+z+' غير متطابقة ('+(x>0?'ينقصك إغلاق':'إغلاق زائد')+')'}
+if(!m&&/^(java)$/.test(f.l))m=jd(t);if(!m&&f.l==='kt'){loadRes();const bad=[...t.matchAll(/R\.id\.(\w+)/g)].find(x=>!RES.ids.has(x[1]));if(bad)m='⚠ '+bad[0]+' غير موجود في أي layout'}
+$('#st').innerHTML='<span class="'+(m?'wr':'ok')+'">'+(m||'✓ لا توجد أخطاء')+'</span><span>سطر '+r+'، عمود '+c+'</span><span>'+LN[f.l]+' · UTF-8</span>'}
+function onInput(){files[cur].t=ta.value;paint();save();suggest()}
+ta.addEventListener('input',onInput);
+ta.addEventListener('keyup',e=>{if(!/Arrow(Up|Down)|Enter|Tab|Escape/.test(e.key)||ac.hidden)status()});
+ta.addEventListener('click',()=>{status();hideAc()});
+ta.addEventListener('blur',hideAc);
+ta.addEventListener('scroll',()=>{hl.style.transform='translate('+-ta.scrollLeft+'px,'+-ta.scrollTop+'px)';gn.style.transform='translateY('+-ta.scrollTop+'px)';hideAc()});
+
+let items=[],sel=0,pre='';
+function hideAc(){ac.hidden=true}
+function suggest(force){const p=ta.selectionStart;if(ta.selectionEnd!==p)return hideAc();const b=ta.value.slice(0,p),m=b.match(/[\w.:@<\/]*$/)[0];if(!m&&!force)return hideAc();
+const list=(AC[files[cur].l]||[]).concat(dyn(files[cur].l));items=[];for(const w of [m,m.split('.').pop()]){const lw=w.toLowerCase();items=list.filter(i=>i[0].toLowerCase().startsWith(lw)&&i[0]!==w);if(items.length){pre=w;break}}
+items=items.slice(0,8);if(!items.length)return hideAc();sel=0;drawAc();
+const ls=b.lastIndexOf('\n')+1,col=b.length-ls-pre.length,row=b.split('\n').length-1;
+ac.style.left=Math.max(0,Math.min(8+col*cw-ta.scrollLeft,vp.clientWidth-240))+'px';ac.style.top=(8+(row+1)*20-ta.scrollTop)+'px';ac.hidden=false}
+function drawAc(){ac.innerHTML=items.map((i,k)=>'<li data-k="'+k+'" class="'+(k===sel?'on':'')+'"><b>'+esc(i[0])+'</b><i>'+i[2]+'</i></li>').join('')}
+ac.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li');if(li)accept(items[li.dataset.k])});
+function accept(it){const p=ta.selectionStart,ls=ta.value.lastIndexOf('\n',p-1)+1,ind=ta.value.slice(ls,p).match(/^\s*/)[0],txt0=it[1].replace(/\n/g,'\n'+ind),i=txt0.indexOf('|'),txt=txt0.replace('|','');
+ta.setSelectionRange(p-pre.length,p);ins(txt);const e=ta.selectionStart;if(i>=0)ta.setSelectionRange(e-txt.length+i,e-txt.length+i);hideAc()}
+const PAIR={'(':')','[':']','{':'}','"':'"'};
+ta.addEventListener('keydown',e=>{
+if(!ac.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;return drawAc()}
+if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();return accept(items[sel])}if(e.key==='Escape')return hideAc()}
+if(e.ctrlKey&&e.code==='Space'){e.preventDefault();return suggest(true)}
+if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();return run()}
+if((e.ctrlKey||e.metaKey)&&e.key==='/'){e.preventDefault();return tc()}
+if((e.ctrlKey||e.metaKey)&&e.key==='d'){e.preventDefault();return dup()}
+if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();return dl()}
+if(e.altKey&&e.key==='Enter'){e.preventDefault();return qf()}
+if(e.ctrlKey||e.metaKey||e.altKey)return;
+const t=ta.value,ss=ta.selectionStart,se=ta.selectionEnd;
+if(e.key==='Tab'){e.preventDefault();return ins('    ')}
+if(e.key==='Enter'){e.preventDefault();const ls=t.lastIndexOf('\n',ss-1)+1,ind=t.slice(ls,ss).match(/^\s*/)[0];
+if(t[ss-1]==='{'&&t[ss]==='}'){ins('\n'+ind+'    \n'+ind);ta.setSelectionRange(ss+ind.length+5,ss+ind.length+5)}else ins('\n'+ind+(t[ss-1]==='{'?'    ':''));return}
+if(e.key==='>'&&/^(xml|html)$/.test(files[cur].l)){const mt=t.slice(0,ss).match(/<([\w.:]+)(?:\s[^<>]*)?$/);if(mt&&t[ss-1]!=='/'&&!/^(br|img|input|meta|link|hr)$/i.test(mt[1])){e.preventDefault();ins('></'+mt[1]+'>');return ta.setSelectionRange(ss+1,ss+1)}}
+if(PAIR[e.key]&&!(e.key==='"'&&/\w/.test(t[ss-1]||''))){e.preventDefault();const s=t.slice(ss,se);ins(e.key+s+PAIR[e.key]);return ta.setSelectionRange(ss+1,ss+1+s.length)}
+if(')]}"'.includes(e.key)&&t[ss]===e.key&&ss===se){e.preventDefault();ta.setSelectionRange(ss+1,ss+1)}});
+
+/* ---------- Files, tabs, tree ---------- */
+function open(n){cur=n;ta.value=files[n].t;ta.scrollTop=ta.scrollLeft=0;hideAc();paint();
+$('#tabs').innerHTML=Object.keys(files).map(k=>'<div class="tb '+(k===n?'on':'')+'" data-n="'+k+'">'+k+'</div>').join('');
+const g={};for(const k in files)(g[/^(colors|strings|dimens|styles|themes)\.xml$/.test(k)?'res/values':FD[files[k].l]]??=[]).push(k);
+$('#tree').innerHTML='<div class="pt">📱 app</div>'+Object.keys(g).map(d=>'<div class="fd">📁 '+d+'</div>'+g[d].map(k=>'<div class="fl '+(k===n?'on':'')+'" data-n="'+k+'">'+IC[files[k].l]+' '+k+'</div>').join('')).join('')+'<button id="nw">＋ ملف جديد</button>'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)open(t.dataset.n);if(e.target.id==='nw'){const n=(prompt('اسم الملف مع الامتداد (java, xml, html, css, js):')||'').trim();const x=n.split('.').pop();if(n&&LN[x]&&!files[n]){files[n]={l:x,t:''};save();open(n)}else if(n)alert('اسم غير صالح أو الملف موجود')}});
+
+/* ---------- Preview: XML layout renderer ---------- */
+const log=(m,c='')=>{lg.insertAdjacentHTML('beforeend','<div class="'+c+'">'+esc(String(m))+'</div>');lg.scrollTop=1e9};
+const px=v=>/^[\d.]+(dp|dip|sp|px)$/.test(v)?parseFloat(v)+'px':'';
+const col=v=>{if(/^#[0-9a-f]{8}$/i.test(v)){const h=v.slice(1),q=i=>parseInt(h.slice(i,i+2),16);return 'rgba('+q(2)+','+q(4)+','+q(6)+','+(q(0)/255).toFixed(2)+')'}if(/^#/.test(v))return v;const w=v.split('/').pop();return /^[a-z]+$/.test(w)?w:''};
+const SD=[['Top','Top'],['Bottom','Bottom'],['Left','Left'],['Right','Right'],['Start','Left'],['End','Right']];
+function build(n,par){
+const T=n.localName,ST=sty((n.getAttribute('style')||'').replace('@style/','')),a=k=>rv(n.getAttribute('android:'+k)||ST[k]||''),kids=[...n.children];
+const btn=/^(Image)?Button$/.test(T),inp=T==='EditText',chk=/^(CheckBox|Switch|RadioButton)$/.test(T);
+const el=document.createElement(btn?'button':inp?'input':'div');el.className='w '+T;const s=el.style,set=(k,v)=>{if(v)s[k]=v};
+const tx=a('text');
+if(inp){el.placeholder=a('hint');el.value=tx}else if(chk){el.innerHTML='<input type="checkbox"><span></span>';el.lastChild.textContent=tx}else if(T==='ImageView')el.textContent='🖼';else if(!kids.length)el.textContent=tx;
+const id=a('id').replace(/^@\+?id\//,'');if(id)views[id]=el;
+const vert=(a('orientation')||(T==='LinearLayout'?'horizontal':'vertical'))==='vertical',pv=par?par.vert:true,W=a('layout_width'),H=a('layout_height'),wt=parseFloat(a('layout_weight'))||0,dm=pv?H:W,dc=pv?W:H;
+if(!par){s.width=s.height='100%'}else{
+if(wt>0)s.flex=wt+' 1 0';else if(/^(match|fill)/.test(dm))s.flex='1 1 0';else if(px(dm)){s[pv?'height':'width']=px(dm);s.flexShrink=0}
+if(/^(match|fill)/.test(dc))s.alignSelf='stretch';else if(px(dc))s[pv?'width':'height']=px(dc);
+const lgv=a('layout_gravity');if(lgv&&!s.alignSelf)s.alignSelf=/center/.test(lgv)?'center':/end|right|bottom/.test(lgv)?'flex-end':''}
+set('padding',px(a('padding')));SD.forEach(([x,c])=>set('padding'+c,px(a('padding'+x))));
+set('margin',px(a('layout_margin')));SD.forEach(([x,c])=>set('margin'+c,px(a('layout_margin'+x))));
+set('background',col(a('background')));set('color',col(a('textColor')));set('opacity',a('alpha'));if(a('visibility')==='gone')s.display='none';else if(a('visibility')==='invisible')s.visibility='hidden';
+if(a('onClick'))el.dataset.oc=a('onClick');if(T==='ProgressBar')el.style.setProperty('--p',(a('progress')||50)+'%');
+if(a('textSize'))s.fontSize=parseFloat(a('textSize'))+'px';if(/bold/.test(a('textStyle')))s.fontWeight=700;
+const tk=a('gravity').split('|'),Hc=tk.includes('center')||tk.includes('center_horizontal'),Vc=tk.includes('center')||tk.includes('center_vertical'),Re=tk.includes('end')||tk.includes('right'),Bo=tk.includes('bottom');
+if(kids.length){s.flexDirection=vert?'column':'row';const m=Hc?'center':Re?'flex-end':'flex-start',c=Vc?'center':Bo?'flex-end':'flex-start';s.justifyContent=vert?c:m;s.alignItems=vert?m:c;if(T==='ScrollView')s.overflow='auto'}
+else{set('justifyContent',Hc?'center':Re?'flex-end':'');set('alignItems',Vc?'center':Bo?'flex-end':'')}
+kids.forEach(k=>el.appendChild(build(k,{vert})));return el}
+function setT(id,v){const el=views[id];if(!el)return log('لا يوجد عنصر بالمعرّف '+id,'e');if(el.tagName==='INPUT')el.value=v;else(el.querySelector('span')||el).textContent=v}
+function toast(m){const t=document.createElement('div');t.className='ts';t.textContent=m;sc.appendChild(t);setTimeout(()=>t.remove(),2000)}
+
+/* ---------- Resources (colors / strings / dimens / styles / ids / custom tags) ---------- */
+let RES={};
+function loadRes(){RES={color:{},string:{},dimen:{},style:{},ids:new Set(),tags:new Set()};
+for(const n in files){const f=files[n];if(f.l!=='xml')continue;const d=new DOMParser().parseFromString(f.t,'application/xml');if(d.querySelector('parsererror'))continue;const r=d.documentElement;
+if(r.localName==='resources'){for(const e of r.children){const nm=e.getAttribute('name'),t=e.localName;if(!nm)continue;if(t==='style')RES.style[nm]={parent:e.getAttribute('parent')||'',items:Object.fromEntries([...e.children].map(i=>[(i.getAttribute('name')||'').replace('android:',''),i.textContent.trim()]))};else if(/^(color|string|dimen)$/.test(t))RES[t][nm]=e.textContent.trim()}}
+else d.querySelectorAll('*').forEach(e=>{RES.tags.add(e.localName);const i=e.getAttribute('android:id');if(i)RES.ids.add(i.replace(/^@\+?id\//,''))})}}
+const rv=(v,k=0)=>{const m=/^@(color|string|dimen)\/(\w+)$/.exec(v);if(!m||k>5)return v;const x=RES[m[1]]&&RES[m[1]][m[2]];return x===undefined?(m[1]==='string'?m[2]:v):rv(x,k+1)};
+const sty=(n,k=0)=>{const s=RES.style[n];if(!s||k>8)return{};const p=s.parent.replace('@style/','')||(n.includes('.')?n.slice(0,n.lastIndexOf('.')):'');return{...sty(p,k+1),...s.items}};
+function dyn(l){loadRes();const o=[];
+if(l==='xml'){for(const t of['color','string','dimen','style'])for(const n in RES[t])o.push(['@'+t+'/'+n,'@'+t+'/'+n,t==='style'?'style':String(RES[t][n]).slice(0,18)]);RES.ids.forEach(n=>o.push(['@id/'+n,'@id/'+n,'id']));RES.tags.forEach(t=>o.push(['<'+t,'<'+t+'\n    android:layout_width="wrap_content"\n    android:layout_height="wrap_content" />','tag']))}
+else if(/^(java|kt)$/.test(l)){for(const t of['color','string','dimen'])for(const n in RES[t])o.push(['R.'+t+'.'+n,'R.'+t+'.'+n,String(RES[t][n]).slice(0,18)]);RES.ids.forEach(n=>o.push(['R.id.'+n,'R.id.'+n,'id']));Object.keys(files).filter(n=>/\.xml$/.test(n)).forEach(n=>o.push(['R.layout.'+n.slice(0,-4),'R.layout.'+n.slice(0,-4),'layout']))}
+return o}
+function qf(){const t=ta.value,p=ta.selectionStart,ls=t.lastIndexOf('\n',p-1)+1;let le=t.indexOf('\n',p);if(le<0)le=t.length;loadRes();
+const m=[...t.slice(ls,le).matchAll(/(?:@|R\.)(color|string|dimen)[\/.](\w+)/g)].find(x=>RES[x[1]][x[2]]===undefined);
+if(!m)return log('Alt+Enter: لا يوجد مورد غير معرّف عند المؤشر','i');
+const[,ty,nm]=m,fn={color:'colors.xml',string:'strings.xml',dimen:'dimens.xml'}[ty],val={color:'#6200EE',string:nm.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()),dimen:'16dp'}[ty];
+if(!files[fn])files[fn]={l:'xml',t:'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n'};
+files[fn].t=files[fn].t.replace('</resources>','    <'+ty+' name="'+nm+'">'+val+'</'+ty+'>\n</resources>');save();
+log('تم إنشاء '+ty+' "'+nm+'" = '+val+' في '+fn,'i');const st=ta.scrollTop;if(cur===fn)ta.value=files[fn].t;open(cur);ta.scrollTop=st;ta.setSelectionRange(p,p)}
+function jd(t){loadRes();const ls=t.replace(/("(?:\\.|[^"\\\n])*")|\/\*[\s\S]*?\*\//g,(m,s)=>s||m.replace(/[^\n]/g,'')).split('\n');
+for(let i=0;i<ls.length;i++){const x=ls[i].replace(/\/\/.*/,'').trim(),nx=(ls[i+1]||'').trim();
+if(x&&/[\w")\]'+-]$/.test(x)&&!/^(if|for|while|else|@|import|package|case|default|do\b)|(else|do|try|->)$/.test(x)&&!/^[.+?:){&|]/.test(nx))return'⚠ سطر '+(i+1)+': ربما ينقص ;'}
+const bad=[...t.matchAll(/R\.id\.(\w+)/g)].find(x=>!RES.ids.has(x[1]));return bad?'⚠ '+bad[0]+' غير موجود في أي layout':''}
+
+/* ---------- Java → JS transpiler + Android runtime ---------- */
+/*J2JS*/
+function j2js(src){let had=false;
+src=src.replace(/("(?:\\.|[^"\\\n])*")|\/\/.*|\/\*[\s\S]*?\*\//g,(m,s)=>s||'').replace(/^\s*(?:package|import)\b.*$/gm,'').replace(/@\w+(?:\([^)]*\))?/g,'').replace(/\bsuper\.\w+\([^;]*\);/g,'').replace(/(\w+)\.class\b/g,'"$1"')
+.replace(/(?:(?:public|private|protected|abstract|final|static)\s+)*class\s+\w+[^{]*\{/,()=>{had=true;return''});
+if(had)src=src.replace(/\}\s*$/,'');
+return src.replace(/new\s+[\w.]+(?:<[^>]*>)?\s*\(\s*\)\s*\{/g,'{').replace(/new\s+(?:ArrayList|LinkedList|List|Vector)\s*(?:<[^>]*>)?\s*\(\s*\)/g,'[]').replace(/new\s+(?:Hash|Tree|LinkedHash)?Map\s*(?:<[^>]*>)?\s*\(\s*\)/g,'new JMap()').replace(/new\s+\w+\s*\[\s*(\w+)\s*\]/g,'new Array($1).fill(0)')
+.replace(/(?:(?:public|private|protected|static|final)\s+)*(?:void|int|long|double|float|boolean|String|[A-Z]\w*(?:<[^>]*>)?(?:\[\])?)\s+(\w+)\s*\(([^)]*)\)\s*(?:throws\s+[\w\s,]+)?\{/g,(m,nm,ps,off,str)=>{
+if(/^(if|for|while|switch|catch|return|else)$/.test(nm))return m;const pre=str.slice(0,off),d=(pre.match(/\{/g)||[]).length-(pre.match(/\}/g)||[]).length,pl=ps.split(',').map(x=>x.trim().split(/\s+/).pop()).filter(Boolean).join(',');
+return d===0?'function '+nm+'('+pl+'){':/^(public|private|protected|static|final)\b/.test(m)?nm+'('+pl+'){':m})
+.replace(/->/g,'=>').replace(/for\s*\(\s*(?:final\s+)?[\w<>\[\],? ]+?\s+(\w+)\s*:\s*/g,'for (let $1 of ').replace(/catch\s*\(\s*[\w.| ]+\s+(\w+)\s*\)/g,'catch($1)')
+.replace(/\(\s*(?:int|long)\s*\)\s*\(/g,'Math.trunc(').replace(/\(\s*(?:int|long)\s*\)\s*(\w+(?:\.\w+)*)/g,'Math.trunc($1)').replace(/\(\s*(?:double|float|short|byte|char|boolean|String|[A-Z]\w*)\s*\)\s*(?=[\w(])/g,'')
+.replace(/(?<![\w.$])(?:(?:private|public|protected|static|final)\s+)*(?:int|long|double|float|short|byte|char|boolean|String|var|[A-Z]\w*(?:<[^>;()]*>)?(?:\[\])*)\s+(\w+)\s*(?=[=;])/g,'let $1 ')
+.replace(/\.length\(\)/g,'.length').replace(/\bthis\.(?=\w)/g,'').replace(/\bthis\b/g,'null')}
+/*END*/
+const defP=(o,m)=>{for(const k in m)if(!(k in o))Object.defineProperty(o,k,{value:m[k],writable:true,configurable:true})};
+defP(Array.prototype,{add(x,y){y===undefined?this.push(x):this.splice(x,0,y);return true},get(i){return this[i]},set(i,v){this[i]=v},size(){return this.length},isEmpty(){return !this.length},contains(x){return this.includes(x)},remove(i){return typeof i==='number'?this.splice(i,1)[0]:(this.splice(this.indexOf(i),1),true)},clear(){this.length=0}});
+defP(String.prototype,{equals(x){return this.valueOf()===x},equalsIgnoreCase(x){return this.toLowerCase()===String(x).toLowerCase()},isEmpty(){return !this.length},contains(x){return this.includes(x)},compareTo(x){return this<x?-1:this>x?1:0}});
+defP(Number.prototype,{equals(x){return this.valueOf()===x}});defP(Error.prototype,{getMessage(){return this.message},printStackTrace(){log('E/System.err: '+this,'e')}});
+class JMap extends Map{put(k,v){this.set(k,v)}containsKey(k){return this.has(k)}keySet(){return[...this.keys()]}values(){return[...super.values()]}size(){return super.size}getOrDefault(k,d){return this.has(k)?this.get(k):d}}
+const fmt=(f,...a)=>{let i=0;return String(f).replace(/%([-\d.]*)([sdfx%n])/g,(m,w,t)=>t==='%'?'%':t==='n'?'\n':t==='d'?String(Math.trunc(a[i++])):t==='f'?(+a[i++]).toFixed(w.includes('.')?+w.split('.')[1]:6):t==='x'?a[i++].toString(16):String(a[i++]))};
+const setE=(el,v)=>{if(el.tagName==='INPUT')el.value=v;else(el.querySelector('span')||el).textContent=v};
+const guard=f=>{try{return f()}catch(e){log('E/AndroidRuntime: '+(e.name||'Error')+': '+e.message,'e')}};
+const miss=k=>(...a)=>log('تحذير: '+String(k)+'() غير مدعومة في المحاكي','e');
+function E(el){const i=()=>el.querySelector('input'),rs=v=>typeof v==='string'?rv(v):v,o={setText:t=>setE(el,rs(t)),getText:()=>({toString:()=>el.tagName==='INPUT'?el.value:el.textContent}),
+setOnClickListener:l=>{el.onclick=()=>guard(()=>l.onClick?l.onClick(p):l(p))},setOnCheckedChangeListener:l=>{if(i())i().onchange=()=>guard(()=>l.onCheckedChanged?l.onCheckedChanged(p,i().checked):l(p,i().checked))},
+isChecked:()=>!!(i()&&i().checked),setChecked:b=>{if(i())i().checked=b},setVisibility:v=>{el.style.display=v===8?'none':'';el.style.visibility=v===4?'hidden':''},getVisibility:()=>el.style.display==='none'?8:el.style.visibility==='hidden'?4:0,
+setEnabled:b=>el.disabled=!b,setBackgroundColor:c=>el.style.background=rs(c),setTextColor:c=>el.style.color=rs(c),setTextSize:n=>el.style.fontSize=n+'px',setAlpha:a=>el.style.opacity=a,setHint:h=>el.placeholder=rs(h),setProgress:n=>el.style.setProperty('--p',n+'%')},
+p=new Proxy(o,{get:(t,k)=>k in t?t[k]:miss(k)});return p}
+function javaRun(src){loadRes();let js;try{js=j2js(src);new Function('S','with(S){'+js+'\n}')}catch(e){return log('خطأ في صياغة Java: '+e.message,'e')}
+const R=new Proxy({},{get:(_,t)=>new Proxy({},{get:(_,n)=>'@'+t+'/'+n})}),L=(l,t,m)=>log(l+'/'+t+': '+m,l==='E'?'e':'');
+const S={R,E,guard,JMap,Math,parseInt,parseFloat,setContentView(){},finish(){log('finish()','i')},getString:x=>rv(x),getResources:()=>({getColor:x=>rv(x),getString:x=>rv(x)}),ContextCompat:{getColor:(c,x)=>rv(x)},
+findViewById:id=>{const n=String(id).replace(/^@id\//,''),el=views[n];if(!el){log('findViewById: لا يوجد @+id/'+n+' في الـ layout','e');return E(document.createElement('div'))}return E(el)},
+Color:{parseColor:s=>s,RED:'red',GREEN:'green',BLUE:'blue',WHITE:'white',BLACK:'black',YELLOW:'gold',GRAY:'gray',CYAN:'cyan',MAGENTA:'magenta',TRANSPARENT:'transparent'},View:{VISIBLE:0,INVISIBLE:4,GONE:8},
+Toast:{LENGTH_SHORT:0,LENGTH_LONG:1,makeText:(c,m)=>({show:()=>toast(rv(String(m)))})},Log:Object.fromEntries([...'dieqwv'].map(l=>[l,(t,m)=>L(l.toUpperCase(),t,m)])),
+System:{out:{println:m=>log('I/System.out: '+m),print:m=>log('I/System.out: '+m)},currentTimeMillis:()=>Date.now()},
+Integer:{parseInt:x=>{const n=parseInt(x);if(isNaN(n))throw new S.NumberFormatException('For input string: "'+x+'"');return n},valueOf:x=>+x,MAX_VALUE:2147483647,MIN_VALUE:-2147483648},Double:{parseDouble:parseFloat,valueOf:x=>+x},
+String:Object.assign(x=>String(x),{valueOf:x=>String(x),format:fmt,join:(d,a)=>a.join(d)}),Arrays:{asList:(...a)=>a,toString:a=>'['+a.join(', ')+']'},Collections:{sort:a=>a.sort((x,y)=>x<y?-1:x>y?1:0),reverse:a=>a.reverse()},
+Intent:class{constructor(a,b){this.to=b}},startActivity:i=>log('startActivity → '+i.to+' (محاكاة)','i'),Handler:class{postDelayed(r,ms){setTimeout(()=>guard(()=>r.run?r.run():r()),ms);return true}},Looper:{getMainLooper(){}},Random:class{nextInt(n){return Math.floor(Math.random()*n)}nextDouble(){return Math.random()}}};
+for(const n of['Exception','RuntimeException','NumberFormatException','IllegalArgumentException','IllegalStateException','ArithmeticException'])S[n]=class extends Error{constructor(m){super(m);this.name=n}};
+try{new Function('S','with(S){'+js+'\n;typeof onCreate==="function"&&onCreate(null);for(const el of sc.querySelectorAll("[data-oc]")){const n=el.dataset.oc;el.onclick=()=>guard(()=>eval(n+"(E(el))"))}}')(S)}
+catch(e){log(/is not defined/.test(e.message)?'غير مدعوم في المحاكي: '+e.message.replace(' is not defined',''):'خطأ تنفيذ: '+e.message,'e')}}
+
+/* ---------- Tools ---------- */
+function lr(){const t=ta.value,a=t.lastIndexOf('\n',ta.selectionStart-1)+1;let b=t.indexOf('\n',ta.selectionEnd);if(b<0)b=t.length;return[a,b]}
+function tc(){const l=files[cur].l,[a,b]=lr(),ls=ta.value.slice(a,b).split('\n'),[p,q]=/^(java|kt|js)$/.test(l)?['// ','']:l==='css'?['/* ',' */']:['<!-- ',' -->'],un=ls.every(x=>!x.trim()||/^\s*(\/\/|\/\*|<!--)/.test(x));
+const o=ls.map(x=>!x.trim()?x:un?x.replace(/^(\s*)(\/\/ ?|\/\* ?|<!-- ?)/,'$1').replace(/ ?(\*\/|-->)\s*$/,''):x.replace(/^(\s*)(.*)$/,'$1'+p+'$2'+q));ta.setSelectionRange(a,b);ins(o.join('\n'))}
+function dup(){const[a,b]=lr(),s=ta.value.slice(a,b);ta.setSelectionRange(b,b);ins('\n'+s)}
+function dl(){const f=files[cur],u=URL.createObjectURL(new Blob([f.t],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download=cur;a.click();setTimeout(()=>URL.revokeObjectURL(u),500);log('تم تنزيل '+cur,'i')}
+$('#dl').onclick=dl;$('#imp').onclick=()=>$('#fi').click();$('#clr').onclick=()=>lg.innerHTML='';
+$('#fi').onchange=e=>{[...e.target.files].forEach(f=>{const x=f.name.split('.').pop().toLowerCase();if(!LN[x])return log('نوع غير مدعوم: '+f.name,'e');f.text().then(t=>{files[f.name]={l:x,t};save();open(f.name)})});e.target.value=''};
+let land=false;function dv(){let[w,h]=$('#dev').value.split('x').map(Number);if(land)[w,h]=[h,w];const p=$('.phone');p.style.width=w+'px';p.style.height=h+'px'}
+$('#dev').onchange=dv;$('#rot').onclick=()=>{land=!land;dv()};
+const inl=t=>t.replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/g,(m,h)=>files[h]?'<style>'+files[h].t+'</style>':m).replace(/<script[^>]*src=["']([^"']+)["'][^>]*><\/script>/g,(m,h)=>files[h]?'<script>'+files[h].t+'<\/script>':m);
+/* ---------- Run ---------- */
+function run(){const f=files[cur];lg.innerHTML='';sc.innerHTML='';views={};loadRes();
+const hn=f.l==='html'?cur:/^(css|js)$/.test(f.l)?Object.keys(files).find(n=>files[n].l==='html'):null;
+if(hn){sc.innerHTML='<iframe sandbox="allow-scripts" title="معاينة"></iframe>';sc.firstChild.srcdoc=inl(files[hn].t);return log('تم تشغيل '+hn+' (مع ربط ملفات CSS/JS)','i')}
+const names=Object.keys(files),xn=names.find(n=>files[n].l==='xml'&&/activity_main/.test(n))||names.find(n=>files[n].l==='xml'),jn=names.find(n=>files[n].l==='java');
+if(!xn)return log('أضف ملف XML للواجهة (مثل activity_main.xml) لعرضه','e');
+const doc=new DOMParser().parseFromString(files[xn].t,'application/xml'),er=doc.querySelector('parsererror');
+if(er)return log('خطأ في '+xn+': '+er.textContent.split('\n')[0],'e');
+sc.innerHTML='<div class="sb">9:41</div><div class="ab">MyApplication</div><div class="ct"></div>';
+sc.querySelector('.ct').appendChild(build(doc.documentElement,null));
+log('تم عرض '+xn+' مباشرة بدون Gradle أو بناء APK','i');if(jn)javaRun(files[jn].t)}
+$('#run').onclick=run;
+$('#rst').onclick=()=>{if(confirm('استبدال كل الملفات بالأمثلة الأصلية؟')){files=structuredClone(SEED);save();open('MainActivity.java');run()}};
+$('#fmt').onclick=()=>{const l=files[cur].l;if(!/^(java|js|css)$/.test(l))return log('التنسيق متاح لملفات Java وJS وCSS','i');let d=0;
+const out=ta.value.split('\n').map(x=>{x=x.trim();const cl=/^[}\])]/.test(x);if(cl)d=Math.max(0,d-1);const r=x?'    '.repeat(d)+x:'';d=Math.max(0,d+(x.match(/[{(\[]/g)||[]).length-(x.match(/[})\]]/g)||[]).length+(cl?1:0));return r}).join('\n');
+ta.select();ins(out)};
+open(cur);run();
+</script>
+</body>
+</html>
